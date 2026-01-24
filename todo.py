@@ -2,11 +2,16 @@ import uuid
 
 
 class Task:
-    def __init__(self):
-        self.id = uuid.uuid4()
-        self.title: str
-        self.completed: bool
-        self.priority: tuple = (1, 2, 3, 4, 5)
+    def __init__(self, task_id, title, priority):
+        self.id = task_id
+        self.title = title
+        self.priority = priority
+        self.completed = False
+
+    def __repr__(self):
+        status = "✔" if self.completed else "✘"
+        return f"[{self.id}] {self.title} (P{self.priority}) {status}"
+
 
 class TodoManager:
     def __init__(self):
