@@ -1,3 +1,4 @@
+import json
 import uuid
 
 
@@ -52,5 +53,11 @@ class TodoManager:
         task = self.tasks[task_id]
         task.title = title
         task.priority = priority
+
+    def save_to_file(self, filename):
+        with open(filename, 'w') as json_file:
+            json.dump(self.tasks, json_file, indent=4)
+
+    def load_from_file(self, filename):
 
 
