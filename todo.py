@@ -1,5 +1,4 @@
 import json
-import uuid
 
 
 class Task:
@@ -12,6 +11,22 @@ class Task:
     def __repr__(self):
         status = "✔" if self.completed else "✘"
         return f"[{self.id}] {self.title} (P{self.priority}) {status}"
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "priority": self.priority,
+            "completed": self.completed
+        }
+
+    @staticmethod
+    def from_dict(data):
+        task = Task(data["id"], data["title"], data["priority"])
+        task.completed = data["completed"]
+        return task
+
+
 
 
 class TodoManager:
@@ -55,13 +70,18 @@ class TodoManager:
         task.priority = priority
 
     def save_to_file(self, filename):
-        with open(filename, 'w') as json_file:
-            json.dump(self.tasks, json_file, indent=4)
+        with open(filename, 'w') as f:
+            data = {"next_id": self.next_id, "tasks": [task.to_dict() for task in self.tasks.values()]}
+            json.dump(data, f, indent=4)
 
     def load_from_file(self, filename):
         try:
-            with open(filename, 'r', encoding='utf-8') as file:
+            with open(filename, 'r') as file:
                 data_dict = json.load(file)
+
+                self.tasks = {}
+                for task_data in data_dict["tasks"]:
+                    task = Task.from_dict(task_data)
 
             print(f"Loaded data: {data_dict}")
             print(f"Type of data: {type(data_dict)}")
