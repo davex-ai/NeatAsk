@@ -59,5 +59,17 @@ class TodoManager:
             json.dump(self.tasks, json_file, indent=4)
 
     def load_from_file(self, filename):
+        try:
+            with open(filename, 'r', encoding='utf-8') as file:
+                data_dict = json.load(file)
+
+            print(f"Loaded data: {data_dict}")
+            print(f"Type of data: {type(data_dict)}")
+
+        except FileNotFoundError:
+            print("Error: The file 'data.json' was not found.")
+        except json.JSONDecodeError:
+            print("Error: Could not decode JSON from the file. Check for invalid syntax.")
+
 
 
