@@ -41,8 +41,7 @@ class TodoManager:
             raise KeyError("Task not found")
         del self.tasks[task_id]
 
-# i added update cuz.. why not make the app support CRUD OPP
-    def update_task(self, task_id, title, priority=1):
+    def update_task(self, task_id, title, priority):
         if task_id not in self.tasks:
             raise KeyError("Task not found")
         if not title:
@@ -50,8 +49,8 @@ class TodoManager:
         if priority not in range(1, 6):
             raise ValueError("Priority must be 1–5")
 
-        task = Task(task_id, title, priority)
-        self.tasks[task_id] = task
-# What clicked now is that i should always try as much as possible to implement sepration of concerns to ease debugging
-# i also leant class instansation
+        task = self.tasks[task_id]
+        task.title = title
+        task.priority = priority
+
 
