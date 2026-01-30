@@ -84,6 +84,3 @@ class TodoManager:
                     self.tasks[task.id] = task
 
                 self.next_id = data_dict["next_id"]
-
-
-
