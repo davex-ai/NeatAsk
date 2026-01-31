@@ -4,8 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c5f10c90-045b-4769-8496-4a897c23ee4b" name="Changes" comment="PUT /tasks/{task_id}">
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+    <list default="true" id="c5f10c90-045b-4769-8496-4a897c23ee4b" name="Changes" comment="exception handling">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -121,7 +121,23 @@
       <option name="project" value="LOCAL" />
       <updated>1769842338494</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="ex">
+      <option name="closed" value="true" />
+      <created>1769842731609</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1769842731609</updated>
+    </task>
+    <task id="LOCAL-00010" summary="exception handling">
+      <option name="closed" value="true" />
+      <created>1769842883474</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1769842883474</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -130,6 +146,8 @@
     <MESSAGE value="POST /tasks" />
     <MESSAGE value="GET /tasks" />
     <MESSAGE value="PUT /tasks/{task_id}" />
-    <option name="LAST_COMMIT_MESSAGE" value="PUT /tasks/{task_id}" />
+    <MESSAGE value="more routes" />
+    <MESSAGE value="exception handling" />
+    <option name="LAST_COMMIT_MESSAGE" value="exception handling" />
   </component>
 </project>

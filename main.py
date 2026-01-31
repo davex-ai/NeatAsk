@@ -22,7 +22,9 @@ async def create_task(task: TaskCreate):
         raise HTTPException(status_code=400, detail=str(e))
     return "Created Task"
 
-
+@app.get("/")
+async def index():
+    return {"Hello": "World"}
 
 @app.get("/tasks")
 async def list_task():
