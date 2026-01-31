@@ -1,0 +1,17 @@
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+from todo import TodoManager
+
+app = FastAPI()
+manager = TodoManager()
+
+class TaskCreate(BaseModel):
+    title: str
+    priority: int
+
+class TaskUpdate(BaseModel):
+    title: str
+    priority: int
+
+@app.post("/tasks")
