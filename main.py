@@ -18,7 +18,7 @@ class TaskUpdate(BaseModel):
 async def create_task(task: TaskCreate):
     try:
         manager.add_task(task.title, task.priority)
-    except ValueError as e:
+    except KeyError as e:
         raise HTTPException(status_code=400, detail=str(e))
     return "Created Task"
 
@@ -28,25 +28,25 @@ async def index():
 
 @app.get("/tasks")
 async def list_task():
-    return manager.list_tasks()
+    return [task.to_dict() for task in manager.list_tasks()]
 
 @app.put("/tasks/{task_id}")
 async def update_task(task_id: int, task: TaskUpdate):
     try:
         return manager.update_task(task_id, task.title, task.priority)
-    except ValueError as e:
+    except KeyError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-@app.put("tasks/{task_id}/complete")
+@app.put("/tasks/{task_id}/complete")
 async def mark_task(task_id: int):
     try:
         return manager.mark_complete(task_id)
-    except ValueError as e:
+    except KeyError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-@app.delete("tasks/{task_id}")
+@app.delete("/tasks/{task_id}")
 async def mark_task(task_id: int):
     try:
         return manager.delete_task(task_id)
-    except ValueError as e:
+    except KeyError as e:
         raise HTTPException(status_code=400, detail=str(e))

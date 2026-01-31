@@ -51,6 +51,7 @@ class TodoManager:
         if task_id not in self.tasks:
             raise KeyError("Task not found")
         self.tasks[task_id].completed = True
+        return self.tasks[task_id].to_dict()
 
     def delete_task(self, task_id):
         if task_id not in self.tasks:
