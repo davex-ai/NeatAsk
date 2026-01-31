@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c5f10c90-045b-4769-8496-4a897c23ee4b" name="Changes" comment="POST /tasks">
+    <list default="true" id="c5f10c90-045b-4769-8496-4a897c23ee4b" name="Changes" comment="GET /tasks">
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -97,13 +97,30 @@
       <option name="project" value="LOCAL" />
       <updated>1769841421097</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="POST /tasks">
+      <option name="closed" value="true" />
+      <created>1769841839710</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1769841839710</updated>
+    </task>
+    <task id="LOCAL-00007" summary="GET /tasks">
+      <option name="closed" value="true" />
+      <created>1769842098323</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1769842098323</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="...." />
     <MESSAGE value="update" />
     <MESSAGE value="POST /tasks" />
-    <option name="LAST_COMMIT_MESSAGE" value="POST /tasks" />
+    <MESSAGE value="GET /tasks" />
+    <option name="LAST_COMMIT_MESSAGE" value="GET /tasks" />
   </component>
 </project>

@@ -23,3 +23,7 @@ async def create_task(task: TaskCreate):
 @app.get("/tasks")
 async def list_task():
     return manager.list_tasks()
+
+@app.put("/tasks/{task_id}")
+async def update_task(task_id: int, task: TaskUpdate):
+    return manager.update_task(task_id, task.title, task.priority)
