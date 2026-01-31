@@ -17,3 +17,9 @@ class TaskUpdate(BaseModel):
 @app.post("/tasks")
 async def create_task(task: TaskCreate):
     manager.add_task(task.title, task.priority)
+    return "Created Task"
+
+
+@app.get("/tasks")
+async def list_task():
+    return manager.list_tasks()
