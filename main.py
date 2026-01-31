@@ -1,18 +1,10 @@
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
 
+from models import TaskCreate, TaskUpdate, TaskResponse
 from todo import TodoManager
 
 app = FastAPI()
 manager = TodoManager()
-
-class TaskCreate(BaseModel):
-    title: str
-    priority: int
-
-class TaskUpdate(BaseModel):
-    title: str
-    priority: int
 
 @app.post("/tasks")
 async def create_task(task: TaskCreate):
@@ -26,7 +18,7 @@ async def create_task(task: TaskCreate):
 async def index():
     return {"Hello": "World"}
 
-@app.get("/tasks")
+@app.get("/tasks", response_model=list[TaskResponse])
 async def list_task():
     return [task.to_dict() for task in manager.list_tasks()]
 
