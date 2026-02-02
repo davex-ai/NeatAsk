@@ -19,14 +19,13 @@ async def startup_event():
 
 
 def save_data():
-    with open(DATA_FILE, "w") as f:
-        json.dump([task.to_dict() for task in manager.list_tasks()], f)
+    manager.save_to_file(DATA_FILE)
 
 @app.post("/tasks")
 async def create_task(task: TaskCreate):
     try:
         manager.add_task(task.title, task.priority)
-        save_data()
+        manager.save_to_file(D)
     except KeyError as e:
         raise HTTPException(status_code=400, detail=str(e))
     return "Created Task"
@@ -60,19 +59,19 @@ async def update_task(task_id: int, task: TaskUpdate):
         raise HTTPException(status_code=404, detail=str(e))
 
 @app.put("/tasks/{task_id}/complete")
-async def mark_task(task_id: int):
+async def complete_task(task_id: int):
     try:
        manager.mark_complete(task_id)
        save_data()
        return {"Status": "ok"}
     except KeyError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e))
 
 @app.delete("/tasks/{task_id}")
-async def mark_task(task_id: int):
+async def delete_task(task_id: int):
     try:
         manager.delete_task(task_id)
         save_data()
         return {"Status": "ok"}
     except KeyError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e))
